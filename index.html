@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🌊</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box; 
+}  
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+
+    /* Dusk Sky */
+    background:linear-gradient(
+        to bottom,
+        #ffb27d 0%,
+        #ff8a8a 20%,
+        #c47cff 50%,
+        #4a4f8f 75%,
+        #1d2348 100%
+    );
+}
+
+/* SUN */
+
+.sun{
+position:absolute;
+width:80px;
+height:80px;
+border-radius:50%;
+background:#ffd54f;
+top:10%;
+right:10%;
+box-shadow:0 0 50px #ffd54f;
+animation:sunset 20s infinite alternate;
+}
+
+@keyframes sunset{
+100%{
+top:60%;
+right:20%;
+background:#ff7043;
+}
+}
+
+
+
+/* ---------- CARD ---------- */
+
+.card{
+    position:absolute;
+
+    top:40%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:100%;
+    max-width:600px;
+
+    padding:25px;
+
+    color:purple;
+    text-align:center;
+
+    background:rgba(255,255,255,.12);
+    backdrop-filter:(15px);
+
+    border-radius:25px;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    z-index:20;
+}
+
+.card h1{
+    font-size:2.4rem;
+    margin-bottom:10px;
+}
+
+.card p{
+    line-height:1.2;
+}
+/* ---------- OCEAN ---------- */
+.ocean{
+    position:absolute;
+    bottom:0;
+
+    width:100%;
+    height:35%;
+
+    overflow:hidden;
+
+    background:linear-gradient(
+        to bottom,
+        #104f85,
+        #0a2f57,
+        #04192f
+    );
+
+    z-index:3;
+}
+.horizon-glow{
+    position:absolute;
+
+    left:50%;
+    bottom:80%;
+
+    transform:translateX(-50%);
+
+    width:4000px;
+    height:55px;
+
+    background:radial-gradient(
+        ellipse,
+        rgba(255,180,100,.45),
+        transparent +65%
+    );
+
+    filter:blur(20px);
+}
+/* WAVES */
+
+.wave{
+    position:absolute;
+
+    width:200%;
+    height:140px;
+
+    background:rgba(255,255,255,.10);
+
+    border-radius:200%;
+}
+
+.wave1{
+    bottom:30%;
+    animation:waveLeft 12s linear infinite;
+}
+
+.wave2{
+    bottom:25%;
+    opacity:.4;
+    animation:waveRight 9s linear infinite;
+}
+.wave3{
+    bottom:10%;
+    opacity:.3;
+    animation:waveLeft 7s linear infinite;
+}
+
+@keyframes waveLeft{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+}
+
+@keyframes waveRight{
+    from{transform:translateX(-50%);}
+    to{transform:translateX(0);}
+}
+
+
+
+/* ---------- SHELLS ---------- */
+
+.shell{
+    position:absolute;
+
+    font-size:1.5rem;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    z-index:15;
+}
+
+.shell:hover{
+    transform:scale(1.15);
+}
+
+.shell1{
+    left:23%;
+    bottom:23%;
+}
+
+.shell2{
+    left:35%;
+    bottom:16%;
+}
+
+.shell3{
+    left:66%;
+    bottom:27%;
+}
+
+.shell4{
+    left:50%;
+    bottom:25%;
+}
+
+/* ---------- SPARKLES ---------- */
+
+.sparkle{
+    position:absolute;
+    width:3px;
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:twinkle 2.5s infinite;
+}
+
+@keyframes twinkle{
+    50%{
+        opacity:.2;
+        transform:scale(.4);
+    }
+}
+#waterSparkles{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.water-sparkle{
+    position:absolute;
+
+    width:1px;
+    height:1px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.8;
+
+    animation:glimmer 2s ease-in-out infinite;
+}
+
+@keyframes glimmer{
+    0%,100%{
+        opacity:.2;
+        transform:scale(.6);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.4);
+    }
+}
+/* ---------- PHOTO POPUP ---------- */
+
+.popup{
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.8);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:100;
+}
+
+.popup-content{
+    width:90%;
+    max-width:380px;
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:20px;
+
+    text-align:center;
+}
+
+.popup-content img{
+    width:100%;
+    max-height:65vh;
+
+    object-fit:cover;
+
+    border-radius:15px;
+}
+
+.popup-content button{
+    margin-top:12px;
+
+    border:none;
+
+    background:#0a2f57;
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:600px){
+
+.card h1{
+    font-size:2rem;
+}
+
+.card{
+    padding:20px;
+}
+
+.shell{
+    font-size:1.5rem;
+}
+
+.sun{
+    width:75px;
+    height:75px;
+}
+}
+</style>
+</head>
+<body>
+  <audio id="bgMusic" loop>
+    <source src="taylor tsitp.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SUNSET -->
+
+<div class="sun"></div>
+<div class="sun-reflection"></div>
+
+<!-- CARD -->
+
+<div class="card">
+    <h1>THE SUMMER MINCHO TURNED 15!!</h1>
+
+    <p>
+     Happy birthday!! May all wishes come true!! We love ya!! mwah!! 🌊✨.. (click the seashells🦪🐚✨, dummy)
+    </p>
+</div>
+
+<!-- SPARKLES -->
+
+<script>
+for(let i=0;i<70;i++){
+
+    let s=document.createElement('div');
+
+    s.className='sparkle';
+
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*65+'vh';
+
+    s.style.animationDelay=Math.random()*3+'s';
+
+    document.body.appendChild(s);
+}
+</script>
+
+<!-- OCEAN -->
+
+<div class="ocean">
+<div id="waterSparkles"></div>
+  <div class="horizon-glow"></div>
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+
+</div>
+
+<div class="foam"></div>
+<!-- BEACH -->
+
+<div class="sand"></div>
+
+<!-- SHELLS -->
+
+<div class="shell shell1"
+onclick="showPhoto('photo1.jpeg')">🐚</div>
+
+<div class="shell shell2"
+onclick="showPhoto('photo2.jpeg')">🦪</div>
+
+<div class="shell shell3"
+onclick="showPhoto('photo3.jpeg')">🐚</div>
+
+<div class="shell shell4"
+onclick="showPhoto('photo4.jpeg')">🦪</div>
+
+<!-- PHOTO POPUP -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-content">
+
+        <img id="popupImg" src="">
+
+        <button onclick="closePhoto()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function showPhoto(src){
+
+    document.getElementById("popup").style.display="flex";
+
+    document.getElementById("popupImg").src=src;
+}
+
+function closePhoto(){
+
+    document.getElementById("popup").style.display="none";
+}
+const waterSparkles =
+document.getElementById("waterSparkles");
+
+for(let i=0;i<80;i++){
+
+    let sparkle =
+    document.createElement("div");
+
+    sparkle.className =
+    "water-sparkle";
+
+    sparkle.style.left =
+    Math.random()*100 + "%";
+
+    sparkle.style.top =
+    Math.random()*100 + "%";
+
+    sparkle.style.animationDelay =
+    Math.random()*2 + "s";
+
+    sparkle.style.animationDuration =
+    (1.5 + Math.random()*2) + "s";
+
+    waterSparkles.appendChild(sparkle);
+}
+    const music =
+    document.getElementById("bgMusic");
+    music.volume = 0.3;
+  
+  let started = false;
+
+    document.addEventListener("click", () => {
+
+    if(!started){
+
+    music.play().catch(err => {
+    console.log(err);
+});
+
+    started = true;
+}
+
+});
+
+
+</script>
+
+</body>
+</html>
